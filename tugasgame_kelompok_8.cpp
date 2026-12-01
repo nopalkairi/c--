@@ -55,3 +55,55 @@ void room2() {
         cout << "Tidak ada lagi barang di sini. (Kunci sudah Anda ambil)\n";
         cout << "1. Kembali ke ruang utama.\n";
     }
+
+cout << "Pilihan: ";
+    
+    int choice;
+    cin >> choice;
+    
+    if (choice == 1) {
+        if (!hasKey) {
+            hasKey = true;
+            cout << "\n[!] Anda mendapatkan KUNCI!\n";
+        }
+        room1();
+    } else {
+        cout << "Pilihan tidak valid.\n";
+        room2();
+    }
+}
+
+void room3() {
+    cout << "\n--- [RUANGAN KANAN] ---\n";
+    cout << "Anda melihat sebuah Pintu Besi raksasa yang terkunci dan sebuah pedang tergeletak di lantai.\n";
+    cout << "1. Ambil pedang.\n";
+    cout << "2. Buka Pintu Besi raksasa.\n";
+    cout << "3. Kembali ke ruang utama.\n";
+    cout << "Pilihan: ";
+    
+    int choice;
+    cin >> choice;
+    
+    if (choice == 1) {
+        if (!hasSword) {
+            hasSword = true;
+            cout << "\n[!] Anda mengambil PEDANG!\n";
+        } else {
+            cout << "\n[!] Anda sudah membawa pedang tersebut.\n";
+        }
+        room3();
+    } else if (choice == 2) {
+        if (hasKey) {
+            cout << "\nAnda menggunakan kunci untuk membuka pintu besi...\n";
+            bossRoom();
+        } else {
+            cout << "\n[!] Pintu terkunci rapat. Anda membutuhkan KUNCI untuk membukanya!\n";
+            room3();
+        }
+    } else if (choice == 3) {
+        room1();
+    } else {
+        cout << "Pilihan tidak valid.\n";
+        room3();
+    }
+}
